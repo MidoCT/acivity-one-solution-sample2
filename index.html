@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Inventory</title>
+    <style>
+      /* Base styles for the page */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        margin: 0;
+        padding: 20px;
+      }
+
+      /* Header styles */
+      header {
+        background: linear-gradient(90deg, #2c3e50, #3498db);
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      /* Navigation styles */
+      nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+      }
+
+      nav li {
+        margin: 0 15px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 15px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+      }
+
+      nav a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Form styling */
+      form {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: 0 auto 40px;
+        border: 1px solid #ddd;
+      }
+
+      form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      textarea:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+      }
+
+      input[type="submit"] {
+        background: linear-gradient(90deg, #2c3e50, #3498db);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Radio button styles */
+      .radio-group {
+        margin: 20px 0;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+      }
+
+      .radio-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+      }
+
+      /* Table styles */
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 800px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      th,
+      td {
+        border: 1px solid #e0e6ed;
+        padding: 15px;
+        text-align: left;
+      }
+
+      th {
+        background: linear-gradient(90deg, #2c3e50, #3498db);
+        color: white;
+        font-weight: 600;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+
+      tr:hover {
+        background-color: #e9f7fe;
+      }
+
+      /* Image gallery styles */
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin: 40px 0;
+      }
+
+      figure {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        max-width: 350px;
+        transition: transform 0.3s ease;
+      }
+
+      figure:hover {
+        transform: translateY(-5px);
+      }
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 10px 10px 0 0;
+      }
+
+      figcaption {
+        padding: 15px;
+        text-align: center;
+        background-color: #f8f9fa;
+      }
+
+      /* Footer styles */
+      footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        color: #6c757d;
+        border-top: 1px solid #e9ecef;
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        nav ul {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        nav li {
+          margin: 10px 0;
+        }
+
+        .gallery {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        form {
+          padding: 15px;
+        }
+      }
+
+      /* Content container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin: 40px 0 20px;
+        color: #2c3e50;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #3498db, #2c3e50);
+        margin: 10px auto;
+        border-radius: 2px;
+      }
+
+      /* Make the image circular */
+      .circular {
+        width: 150px; /* Adjust size as needed */
+        height: 150px; /* Ensure width and height are equal */
+        border-radius: 50%; /* Makes the image circular */
+        object-fit: cover; /* Ensures the image fits within the circle */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header with navigation -->
+      <header>
+        <h1>Welcome to my HTML & CSS Knowledge Check</h1>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- Main content area -->
+      <main>
+        <!-- Contact Form Section -->
+        <section id="contact">
+          <h2 class="section-title">Contact Us</h2>
+          <form action="/submit" method="POST">
+            <label for="name">Name:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              placeholder="Enter your name"
+            />
+
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="Enter your email"
+            />
+
+            <label for="message">Message:</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              placeholder="Write your message"
+              rows="5"
+            ></textarea>
+            <!-- START BONUS SECTION -->
+            <div class="radio-group">
+              <label for="referral">How did you hear about us?</label>
+              <div class="radio-options">
+                <div class="radio-option">
+                  <input
+                    type="radio"
+                    id="word-of-mouth"
+                    name="referral"
+                    value="word-of-mouth"
+                  />
+                  <label for="word-of-mouth">Word of Mouth</label>
+                </div>
+                <div class="radio-option">
+                  <input
+                    type="radio"
+                    id="google"
+                    name="referral"
+                    value="google"
+                  />
+                  <label for="google">Google Search</label>
+                </div>
+                <div class="radio-option">
+                  <input
+                    type="radio"
+                    id="social-media"
+                    name="referral"
+                    value="social-media"
+                  />
+                  <label for="social-media">Social Media</label>
+                </div>
+                <div class="radio-option">
+                  <input
+                    type="radio"
+                    id="other"
+                    name="referral"
+                    value="other"
+                  />
+                  <label for="other">Other</label>
+                </div>
+              </div>
+            </div>
+            <!-- END BONUS SECTION -->
+            <input type="submit" value="Send Message" />
+          </form>
+        </section>
+
+        <!-- Products Table Section -->
+        <section id="products">
+          <h2 class="section-title">Our Products</h2>
+          <table>
+            <thead>
+              <tr>
+                <!-- START BONUS SECTION  -->
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Description</th>
+                <!-- END BONUS SECTION -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Laptop Pro</td>
+                <td>$899.99</td>
+                <td>15</td>
+                <td>High-performance laptop with 16GB RAM and 512GB SSD</td>
+              </tr>
+              <tr>
+                <td>Wireless Mouse</td>
+                <td>$24.95</td>
+                <td>87</td>
+                <td>Ergonomic wireless mouse with silent clicks</td>
+              </tr>
+              <tr>
+                <td>Noise-Canceling Headphones</td>
+                <td>$199.50</td>
+                <td>32</td>
+                <td>Premium headphones with 30hr battery life</td>
+              </tr>
+              <tr>
+                <td>Portable Charger</td>
+                <td>$45.00</td>
+                <td>54</td>
+                <td>10,000mAh power bank with fast charging</td>
+              </tr>
+              <tr>
+                <td>Mechanical Keyboard</td>
+                <td>$89.99</td>
+                <td>28</td>
+                <td>RGB backlit keyboard with blue switches</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Image Gallery Section -->
+        <section id="about">
+          <h2 class="section-title">About me picture section</h2>
+          <div class="gallery">
+            <figure>
+              <img
+                src="Copy_of_Student_Social_Template_Journey_Kick-Off__Software_Engineering___1_.png"
+              />
+              <figcaption>
+                <p>Picture of me</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="wp2234696.png" class="circular" />
+              <figcaption>
+                <p>Hope you have a great coding journey!!</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer>
+        <p>&copy; 2023 Justin Wold. All rights reserved.</p>
+        <p>13421 24th ave south apt:4, Seatac WA | Phone: (206) 349-3679</p>
+      </footer>
+    </div>
+  </body>
+</html>
